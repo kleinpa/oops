@@ -15,14 +15,20 @@ global.self = self as any;
 
 // Mock the heavy transformers library
 const mockPipeline = vi.fn();
-const mockTextStreamer = vi.fn();
-const mockInterruptableStoppingCriteria = vi.fn().mockImplementation(() => ({
-  interrupt: vi.fn(),
-  reset: vi.fn(),
-}));
-const mockStoppingCriteriaList = vi.fn().mockImplementation(() => ({
-  push: vi.fn(),
-}));
+const mockTextStreamer = vi.fn(function () {
+  return {};
+});
+const mockInterruptableStoppingCriteria = vi.fn(function () {
+  return {
+    interrupt: vi.fn(),
+    reset: vi.fn(),
+  };
+});
+const mockStoppingCriteriaList = vi.fn(function () {
+  return {
+    push: vi.fn(),
+  };
+});
 
 vi.mock('@huggingface/transformers', () => {
   return {

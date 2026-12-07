@@ -1,4 +1,4 @@
-import { pipeline, TextStreamer, TextGenerationPipeline, InterruptableStoppingCriteria, StoppingCriteriaList, Tensor, type TextGenerationConfig } from '@huggingface/transformers';
+import { pipeline, TextStreamer, TextGenerationPipeline, InterruptableStoppingCriteria, StoppingCriteriaList, Tensor, type GenerationConfig } from '@huggingface/transformers';
 
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant';
@@ -93,7 +93,7 @@ async function generate(messages: ChatMessage[]) {
         top_p: 0.95,
         do_sample: true,
         return_dict_in_generate: true,
-      } as TextGenerationConfig,
+      } as GenerationConfig,
       streamer,
       stopping_criteria: stoppingCriteriaList,
     }) ;
