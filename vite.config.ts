@@ -15,8 +15,24 @@ const coepPlugin = (): Plugin => {
   };
 };
 
+const stripUnusedOnnxWasmPlugin = (): Plugin => {
+  return {
+    name: "strip-unused-onnx-wasm",
+    // @huggingface/transformers loads ONNX Runtime WASM from jsDelivr via
+    // env.backends.onnx.wasm.wasmPaths, so onnxruntime-web's static fallback
+    // .wasm asset (~27 MB) is unused and exceeds Cloudflare Pages' 25 MiB limit.
+    generateBundle(_options, bundle) {
+      for (const fileName of Object.keys(bundle)) {
+        if (fileName.includes("ort-wasm") && fileName.endsWith(".wasm")) {
+          delete bundle[fileName];
+        }
+      }
+    },
+  };
+};
+
 export default defineConfig({
-  plugins: [vue(), coepPlugin()],
+  plugins: [vue(), coepPlugin(), stripUnusedOnnxWasmPlugin()],
   build: {
     target: 'esnext',
   },
